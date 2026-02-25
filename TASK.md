@@ -28,7 +28,7 @@ Build a **real-time collaborative Kanban Board** with drag-and-drop, optimistic 
 
 3. **Virtualized Task List**
    - Each column can contain up to 10,000 tasks
-   - Only render visible tasks using a custom virtual scroll implementation (no `react-window` or similar)
+   - Only render visible tasks using **react-window** to show visible tasks
    - Row height: 80px, visible area: 400px
 
 4. **Filtering & Search**
@@ -78,8 +78,8 @@ interface BoardState {
 
 ## Constraints
 
-- You **may NOT** use: `react-beautiful-dnd`, `dnd-kit`, `react-window`, `react-virtualized`, or any drag-and-drop/virtualization library
-- You **may** use: React, TypeScript, plain CSS or CSS Modules, utility libraries like `lodash`
+- You **may NOT** use: `react-beautiful-dnd`, `dnd-kit`, `react-virtualized`, or any drag-and-drop library (virtualization: **react-window** is allowed)
+- You **may** use: React, TypeScript, **react-window**, plain CSS or CSS Modules, utility libraries like `lodash`
 - State management: implement with `useReducer` + `Context` — no Redux, Zustand, etc.
 
 ---
@@ -106,9 +106,8 @@ interface BoardState {
 ## Files to Complete
 
 - `src/hooks/useDragAndDrop.ts` — implement drag logic
-- `src/hooks/useVirtualScroll.ts` — implement virtual scroll
 - `src/hooks/useUndoRedo.ts` — implement undo/redo stack
 - `src/context/BoardContext.tsx` — implement reducer and context
 - `src/components/TaskCard.tsx` — implement card with drag handles
-- `src/components/Column.tsx` — implement virtualized column
+- `src/components/Column.tsx` — implement virtualized column using **react-window**
 - `src/utils/api.ts` — implement mock API with failure simulation
